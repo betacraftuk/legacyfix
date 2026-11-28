@@ -50,6 +50,7 @@ public class Patcher implements PatchPool {
         new IndevSoundPatch(),
         new IntelGraphicsPatch(),
         new ScreenshotPatch(),
+        new GuiScalePatch(),
         new SeecretSaturdayPatch(),
         new TexturePackFolderPatch(),
         new BetaForgePatch(),
