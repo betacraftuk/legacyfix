@@ -45,21 +45,16 @@ public class MousePatch extends Patch {
                     return null;
                 }
 
-                if (name.startsWith("org.lwjgl") || name.equals(mouseHelperClassName)) {
+                if (name.startsWith("org.lwjgl") || name.equals(mouseHelperClassName) || name.equals(minecraftClassName)) {
                     return null;
                 }
 
-                CtClass clas = patchPool.getRawClass(name);
-                if (clas == null) {
+                if (!mentions(bytecode, "org/lwjgl/input/Mouse")) {
                     return null;
                 }
 
                 try {
-                    if (clas.isFrozen()) {
-                        clas.defrost();
-                    }
-
-                    clas.instrument(new ExprEditor() {
+                    return instrument(name, bytecode, new ExprEditor() {
                         public void edit(MethodCall m) throws CannotCompileException {
                             if ("org.lwjgl.input.Mouse".equals(m.getClassName()) &&
                                 "getDX".equals(m.getMethodName()) &&
@@ -76,10 +71,6 @@ public class MousePatch extends Patch {
                             }
                         }
                     });
-
-                    if (mouseDeltaFound) {
-                        return clas.toBytecode();
-                    }
                 } catch (Throwable t) {
                     Logger.error("mouse", t);
                 }
