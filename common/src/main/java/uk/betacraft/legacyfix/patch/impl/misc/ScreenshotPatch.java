@@ -3,6 +3,7 @@ package uk.betacraft.legacyfix.patch.impl.misc;
 import javassist.CtClass;
 import javassist.CtField;
 import javassist.CtMethod;
+import javassist.Modifier;
 import javassist.bytecode.CodeAttribute;
 import javassist.bytecode.CodeIterator;
 import javassist.bytecode.ConstPool;
@@ -36,10 +37,20 @@ public class ScreenshotPatch extends Patch {
         patchPool.addCtTransformer(screenshotClassName, new CtTransformer() {
             public void transform(CtClass screenshotClass) throws Exception {
                 CtField pixelsField = null;
+                CtField pixelDataField = null;
+                CtField imageDataField = null;
                 for (CtField field : screenshotClass.getDeclaredFields()) {
-                    if ("java.nio.ByteBuffer".equals(field.getType().getName())) {
+                    if (!Modifier.isStatic(field.getModifiers())) {
+                        continue;
+                    }
+
+                    String type = field.getType().getName();
+                    if (pixelsField == null && "java.nio.ByteBuffer".equals(type)) {
                         pixelsField = field;
-                        break;
+                    } else if (pixelDataField == null && "byte[]".equals(type)) {
+                        pixelDataField = field;
+                    } else if (imageDataField == null && "int[]".equals(type)) {
+                        imageDataField = field;
                     }
                 }
 
@@ -48,12 +59,23 @@ public class ScreenshotPatch extends Patch {
                     return;
                 }
 
-                String pixelsRef = screenshotClass.getName() + "." + pixelsField.getName();
+                String className = screenshotClass.getName();
+                String pixelsRef = className + "." + pixelsField.getName();
+
+                // alpha doesn't init dst buffers properly
+                String realloc = pixelsRef + " = org.lwjgl.BufferUtils.createByteBuffer($2 * $3 * 3);";
+                if (pixelDataField != null) {
+                    realloc += className + "." + pixelDataField.getName() + " = new byte[$2 * $3 * 3];";
+                }
+                if (imageDataField != null) {
+                    realloc += className + "." + imageDataField.getName() + " = new int[$2 * $3];";
+                }
+
                 CtMethod takeMethod = screenshotClass.getDeclaredMethod(screenshotMethodName);
                 takeMethod.insertBefore("" +
                     "try {" +
                     "    if (" + pixelsRef + " == null || " + pixelsRef + ".capacity() != $2 * $3 * 3) {" +
-                    "        " + pixelsRef + " = org.lwjgl.BufferUtils.createByteBuffer($2 * $3 * 3);" +
+                    "        " + realloc +
                     "    }" +
                     "} catch (Throwable t) { t.printStackTrace(); }"
                 );
