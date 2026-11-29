@@ -46,6 +46,7 @@ public class Patcher implements PatchPool {
         new Classic15aServerPortPatch(),
         new DeAwtPatch(),
         new MousePatch(),
+        new MacKeyboardPatch(),
         new VSyncPatch(),
         new IndevSoundPatch(),
         new IntelGraphicsPatch(),
