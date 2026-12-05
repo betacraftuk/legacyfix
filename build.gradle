@@ -54,6 +54,9 @@ shadowJar {
     exclude 'javassist/convert/**'
     exclude 'javassist/bytecode/analysis/**'
 
+    relocate 'javassist', 'uk.betacraft.legacyfix.shadow.javassist'
+    relocate 'org.json', 'uk.betacraft.legacyfix.shadow.org.json'
+
     manifest {
         attributes(
             'TweakClass': 'uk.betacraft.legacyfix.tweaker.LFTweaker',
