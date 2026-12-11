@@ -57,6 +57,7 @@ If you are playing Vanilla or using an older mod loader (like Risugami's ModLoad
 
 ### Input & Audio
 - `mouse`: Modernizes mouse input handling
+- `mac-keyboard`: Backspace, arrow and function keys typing characters on macOS
 - `indev-sound`: Restores missing sound in early Indev
 - `disable-controllers`: Disables buggy controller support that freezes the startup screen
 
