@@ -6,7 +6,7 @@ Settings of LegacyFix can be altered through Java arguments.
 ```
 ## Level server for online saving in Classic
 ```
--Dlf.levelServer=<server address>
+-Dlf.proxy.levelServer=<server address>
 ```
 ## Joining a server on launch
 ```
@@ -53,10 +53,6 @@ LegacyFix won't patch this file for MultiMC as MultiMC does not properly support
 Has the same effect as **Invert mouse: ON** in game options
 ```
 -Dlf.mouse=invert
-```
-## Java 9+ support for Risugami's ModLoader
-```
--Dlf.modloader
 ```
 ## Disable Java 9+ fixes for Forge (b1.7.3 - b1.8.1)
 Applied automatically on Java 9+ when Beta Forge is installed.
