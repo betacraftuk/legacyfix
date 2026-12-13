@@ -49,6 +49,8 @@ public class LevelLoadHandler extends LevelHandlerBase {
             output.writeUTF("ok");
             output.write(levelData);
             output.close();
+
+            this.inputStream = new ByteArrayInputStream(data.toByteArray());
         } catch (Exception e) {
             Logger.error("LevelLoadHandler", e);
 
@@ -66,8 +68,6 @@ public class LevelLoadHandler extends LevelHandlerBase {
 
             this.inputStream = new ByteArrayInputStream(errorData.toByteArray());
         }
-
-        this.inputStream = new ByteArrayInputStream(data.toByteArray());
     }
 
     public static byte[] readStream(InputStream stream) throws IOException {
