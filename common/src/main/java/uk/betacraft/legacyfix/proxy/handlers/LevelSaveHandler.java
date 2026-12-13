@@ -68,6 +68,8 @@ public class LevelSaveHandler extends LevelHandlerBase {
             }
             outputNames.write(lvls.getBytes());
             outputNames.close();
+
+            this.inputStream = new ByteArrayInputStream("ok".getBytes());
         } catch (Exception e) {
             Logger.error("LevelSaveHandler", e);
 
@@ -80,7 +82,6 @@ public class LevelSaveHandler extends LevelHandlerBase {
             String err = "error\n" + e.getMessage();
             this.inputStream = new ByteArrayInputStream(err.getBytes());
         }
-        this.inputStream = new ByteArrayInputStream("ok".getBytes());
     }
 
     @Override
