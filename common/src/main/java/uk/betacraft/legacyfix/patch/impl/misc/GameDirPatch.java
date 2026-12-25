@@ -167,6 +167,9 @@ public class GameDirPatch extends Patch {
             return null;
         }
 
-        return new File(GameArgs.getScreenshotsDir(), fileName).getAbsoluteFile();
+        File newTarget = new File(GameArgs.getScreenshotsDir(), fileName).getAbsoluteFile();
+        newTarget.getParentFile().mkdirs();
+
+        return newTarget;
     }
 }
