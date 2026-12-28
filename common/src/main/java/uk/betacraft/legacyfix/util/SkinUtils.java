@@ -5,6 +5,7 @@ import uk.betacraft.legacyfix.Logger;
 import uk.betacraft.legacyfix.proxy.api.MinecraftApi;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
 
 public class SkinUtils {
     public static final boolean OVERLAY_OUTER_HEAD_LAYER = Agent.getBooleanSetting("lf.proxy.overlayOuterHeadLayer", false);
@@ -15,6 +16,26 @@ public class SkinUtils {
 
     public static boolean requiresFixing() {
         return OVERLAY_OUTER_BODY_TO_BASE || OVERLAY_OUTER_HEAD_LAYER || ROTATE_BOTTOM_TEXTURES || CONVERT_ALEX_TO_STEVE || SERVE_AS_64x32;
+    }
+
+    public static void clearCacheIfFixesChanged(File skinsDir) {
+        try {
+            // Named after the fixes that the cached skins were made with, none if skins aren't handled
+            String fixes = Agent.hasSetting("lf.proxy.disable") || Agent.hasSetting("lf.profile.disable") ? "00000"
+                : (OVERLAY_OUTER_BODY_TO_BASE ? "1" : "0") + (OVERLAY_OUTER_HEAD_LAYER ? "1" : "0") + (ROTATE_BOTTOM_TEXTURES ? "1" : "0")
+                + (CONVERT_ALEX_TO_STEVE ? "1" : "0") + (SERVE_AS_64x32 ? "1" : "0");
+            File fixesFile = new File(skinsDir, "legacyfix-" + fixes);
+            if (fixesFile.exists()) {
+                return;
+            }
+
+            FileUtils.removeRecursively(skinsDir, false, false);
+            skinsDir.mkdirs();
+            fixesFile.createNewFile();
+            Logger.debug("Cleared skin cache at " + skinsDir);
+        } catch (Throwable t) {
+            Logger.error("clearCacheIfFixesChanged", t);
+        }
     }
 
     public static byte[] getFixedCape(MinecraftApi.SkinData skinData) {

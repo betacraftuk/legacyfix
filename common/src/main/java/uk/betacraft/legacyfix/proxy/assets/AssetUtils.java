@@ -8,6 +8,7 @@ import uk.betacraft.legacyfix.Agent;
 import uk.betacraft.legacyfix.Logger;
 import uk.betacraft.legacyfix.proxy.GameArgs;
 import uk.betacraft.legacyfix.util.FileUtils;
+import uk.betacraft.legacyfix.util.SkinUtils;
 import uk.betacraft.legacyfix.util.web.RequestUtil;
 
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -421,6 +422,7 @@ public class AssetUtils {
     public static File getCacheDirectory() {
         File file = new File(GameArgs.getGameDir(), "cache");
         file.mkdirs();
+        SkinUtils.clearCacheIfFixesChanged(new File(file, "skins"));
         return file;
     }
 

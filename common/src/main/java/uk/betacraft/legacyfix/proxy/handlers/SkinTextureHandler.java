@@ -19,12 +19,8 @@ public class SkinTextureHandler extends HandlerBase {
     }
 
     public static void addSkin(String skinUrl, byte[] data) {
-        if (!texturePatterns.contains(skinUrl)) {
+        if (!skinData.containsKey(skinUrl)) {
             texturePatterns.add(Pattern.compile(skinUrl));
-        }
-
-        if (skinData.containsKey(skinUrl)) {
-            skinData.remove(skinUrl);
         }
 
         skinData.put(skinUrl, data);
