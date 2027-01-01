@@ -58,6 +58,7 @@ public class Patcher implements PatchPool {
         new BetaForgePatch(),
         new ForgeJavaVersionPatch(),
         new ModLoaderPackagePatch(),
+        new BaseModPatch(),
         new ClassicPerformancePatch(),
         new ClassicResizePatch(),
         new DemoPatch()
